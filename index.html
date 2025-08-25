@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Project</title>
+    <!-- Link CSS file if you have one -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        .decoration {
+            position: absolute;
+            z-index: 0;
+        }
+        
+        .decoration.circle-1 {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255,138,0,0.2), rgba(229,46,113,0.2));
+            top: -50px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .decoration.circle-2 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(37,117,252,0.2), rgba(106,17,203,0.2));
+            bottom: 50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite 1s;
+        }
+        
+        .decoration.square {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, rgba(255,215,0,0.2), rgba(255,69,0,0.2));
+            top: 50%;
+            right: 20%;
+            transform: rotate(45deg);
+            animation: pulse 5s ease-in-out infinite;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            color: white;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(229, 46, 113, 0.5);
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .highlight {
+            color: #ff8a00;
+            font-weight: 600;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 42px;
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(229, 46, 113, 0.3);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e52e71, #ff8a00);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(229, 46, 113, 0.4);
+        }
+        
+        .btn:hover:before {
+            opacity: 1;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 25px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            box-shadow: 0 5px 15px rgba(229, 46, 113, 0.4);
+        }
+        
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .skill-tag {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: rotate(45deg) scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: rotate(45deg) scale(1.1);
+            }
+        }
+        
+        /* Manual improvement: Enhanced typography and spacing */
+        .improved-font {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .improved-spacing {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+            
+            .decoration.circle-1,
+            .decoration.circle-2,
+            .decoration.square {
+                display: none;
+            }
+            
+            .profile-card {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1rem;
+            }
+            
+            .social-icons a {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration circle-1"></div>
+        <div class="decoration circle-2"></div>
+        <div class="decoration square"></div>
+        
+        <section class="hero">
+            <div class="profile-card">
+                <div class="profile-image">
+                    <span>S</span>
+                </div>
+                
+                <h1 class="improved-font">Soukaina</h1>
+                
+                <p class="subtitle improved-font improved-spacing">
+                    Passionate <span class="highlight">frontend developer</span> with a keen eye for creating beautiful, 
+                    user-friendly web experiences. I love turning ideas into reality through code.
+                </p>
+                
+                <a href="#projects" class="btn">
+                    <i class="fas fa-arrow-right"></i> View My Projects
+                </a>
+                
+                <div class="skills">
+                    <div class="skill-tag">HTML5</div>
+                    <div class="skill-tag">CSS3</div>
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">React</div>
+                    <div class="skill-tag">UI/UX</div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-codepen"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Enhanced animations for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroContent = document.querySelector('.profile-card');
+            heroContent.style.opacity = '0';
+            heroContent.style.transform = 'translateY(50px)';
+            
+            setTimeout(() => {
+                heroContent.style.transition = 'opacity 1s ease, transform 1s ease';
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Button hover effect enhancement
+            const btn = document.querySelector('.btn');
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'translateY(-5px)';
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(0)';
+            });
+            
+            // Add floating animation to skill tags
+            const skills = document.querySelectorAll('.skill-tag');
+            skills.forEach((skill, index) => {
+                skill.style.animationDelay = `${index * 0.2}s`;
+                skill.style.opacity = '0';
+                
+                setTimeout(() => {
+                    skill.style.transition = 'opacity 0.5s ease, transform 0.3s ease';
+                    skill.style.opacity = '1';
+                }, 800 + (index * 200));
+            });
+        });
+    </script>
+    <!-- Link JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
